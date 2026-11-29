@@ -11,7 +11,7 @@ file-roller
 discord
 hypridle hyprlock hyprpaper hyprpicker hyprshot
 pipewire wireplumber pavucontrol gst-plugins-base gst-plugins-good gnome-clocks
-bluez bluez-utils
+bluez bluez-utils bluetui
 kitty
 gimp kolourpaint
 docker
@@ -62,3 +62,5 @@ swaync
 wlogout
 archlinux-java-run
 bat
+wtype
+wl-clipboard

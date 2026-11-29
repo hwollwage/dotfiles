@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=TWS Bluetooth
+Exec=bluetoothctl connect 94:4B:F8:74:1F:68
+Icon=/usr/share/icons/breeze/devices/24/network-bluetooth.svg
+Terminal=false
+Keywords=audio;tws;bluetooth;wireless;tozo
+

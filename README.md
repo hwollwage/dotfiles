@@ -9,7 +9,7 @@
 ## <p align="center">shabbat shalom b'hatzlacha Avraham 🇮🇱✌️🥹🏳️‍⚧️</p>
 
 <p align="center">
-    <img src="$HOME/.config/hypr/assets/jew_of_the_week.png" width="600" ></img>
+    <img src="tmp/jew_of_the_week.png" width="600" ></img>
 <p>
 
 ```
@@ -21,11 +21,11 @@ sudo pacman -S --needed base-devel --noconfirm
 ```
 
 ```
-sudo pacman -Syu python stow --noconfirm
+sudo pacman -Syu stow --noconfirm
 ```
 
 ```
-cd dotfiles
+cd ~/dotfiles
 ```
 
 ```
@@ -39,6 +39,6 @@ sudo chmod +x install.sh
 <h5>manual</h5>
 
 ```
-cd dotfiles/ && stow -n -v -R kitty rofi hypr 2>&1 | less
+cd ~/dotfiles/ && stow -n -v -R kitty rofi hypr 2>&1
 ```
 
