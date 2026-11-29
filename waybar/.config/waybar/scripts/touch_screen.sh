@@ -11,7 +11,7 @@ nodes() {
 
 set_state() {
   for d in $(nodes); do
-    echo "$1" >"$d/inhibited" 2>/dev/null
+    echo "$1" | sudo /usr/sbin/tee "$d/inhibited" >/dev/null
   done
 }
 
@@ -36,7 +36,7 @@ toggle)
   ;;
 restore)
   for _ in $(seq 1 30); do
-    [ -n "$(nodes)" ] && [ -w "$(nodes | head -n1)/inhibited" ] && break
+    [ -n "$(nodes)" ] && [ -e "$(nodes | head -n1)/inhibited" ] && break
     sleep 0.5
   done
   set_state 1

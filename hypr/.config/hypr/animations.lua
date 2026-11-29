@@ -1,8 +1,14 @@
---#######################
---###    ANIMATIONS    ####
---#######################
+-- ====================
+-- ANIMATIONS.lua
+-- ====================
 
 hl.curve("fast", { type = "bezier", points = { { 0.1, 1 }, { 0.1, 1 } } })
+
+hl.config({
+	animations = {
+		enabled = true,
+	},
+})
 
 hl.animation({
 	leaf = "windows",
@@ -20,8 +26,16 @@ hl.animation({
 	style = "slide",
 })
 
-hl.config({
-	animations = {
-		enabled = true,
-	},
+hl.animation({
+	leaf = "layersOut",
+	enabled = true,
+	speed = 4,
+	bezier = "fast",
+	style = "fade",
+})
+
+-- swaync control center
+hl.layer_rule({
+	match = { namespace = "swaync-control-center" },
+	animation = "slide left",
 })

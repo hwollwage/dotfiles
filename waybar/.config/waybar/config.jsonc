@@ -17,21 +17,31 @@
   },
 
   "custom/notification": {
-    "format": "",
-    "escape": true,
-    "return-type": "json",
-    "exec": "swaync-client -swb",
-    "on-click": "sleep 0.1 && swaync-client -t -sw",
-    "on-click-right": "sleep 0.1 && swaync-client -d -sw",
-    "restart-interval": 2,
     "tooltip": true,
-    "tooltip-format": "{} notification"
+    "tooltip-format": "{} notif",
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "<span foreground='red'><sup></sup></span>",
+      "none": "",
+      "dnd-notification": "<span foreground='red'><sup></sup></span>",
+      "dnd-none": "",
+      "inhibited-notification": "<span foreground='red'><sup></sup></span>",
+      "inhibited-none": "",
+      "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
+      "dnd-inhibited-none": ""
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
   },
 
   "custom/touchscreen": {
-    "exec": "$HOME/.config/hypr/scripts/touch_screen.sh",
-    "on-click": "$HOME/.config/hypr/scripts/touch_screen.sh toggle",
-    "interval": 2,
+    "exec": "$HOME/.config/waybar/scripts/touch_screen.sh",
+    "on-click": "$HOME/.config/waybar/scripts/touch_screen.sh toggle",
+    "interval": 1,
     "return-type": "json",
     "tooltip": true
   },
@@ -67,7 +77,7 @@
   "clock": {
     "format": "{:%d/%m ~ %H:%M}",
     "tooltip": true,
-    "tooltip-format": "{:%d %B %Y  ~ %H:%M}",
+    "tooltip-format": "{:%d %B %Y  ~  %H:%M}",
     "on-click": "gsimplecal"
   },
 
@@ -83,7 +93,7 @@
     "format-ethernet": "󰈀 ",
     "format-disconnected": "󰖪 ",
     "tooltip": true,
-    "tooltip-format": "SSID: [ {essid} ]\n ST: [ {signalStrength}dBm ]\n IF: [ {ifname} ]",
+    "tooltip-format": "ST   : [ {signalStrength}dBm ]\nIF   : [ {ifname} ]\nSSID : [ {essid} ]  \nIP   : [ {ipaddr}/{cidr}]",
     "on-click": "~/.config/waybar/scripts/nmtui.sh"
   },
 
@@ -94,11 +104,11 @@
     "format-disabled": "󰂲",
     "format-off": "󰂲",
     "tooltip": true,
-    "tooltip-format": "Host Adapter: {controller_alias}\nStatus: {status}\nConn device: {device_enumerate}",
+    "tooltip-format": "Host Adapter : {controller_alias}\nStatus       : {status}\nConn device  : {device_enumerate}",
     "tooltip-format-connected": "Adapter: {controller_alias}\nConn to: {device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\nBattery: {device_battery_percentage}%",
     "on-click": "bluetoothctl show | grep -q 'Powered: yes' && (bluetoothctl power off && rfkill block bluetooth) || (rfkill unblock bluetooth && bluetoothctl power on)",
-    "on-click-right": "bluetoothctl"
+    "on-click-right": "~/.config/waybar/scripts/bluetui.sh"
   },
 
   "pulseaudio": {

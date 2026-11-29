@@ -1,6 +1,6 @@
---#######################
---###    KEYBINDS    ####
---#######################
+-- ====================
+-- KEYBINDS.lua
+-- ====================
 
 local terminal = "kitty"
 local fileManager = "dolphin"

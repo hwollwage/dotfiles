@@ -1,7 +1,6 @@
---#######################
---###    HYPRLAND    ####
---#######################
-
+-- ====================
+-- HYPRLAND.lua
+-- ====================
 require("monitors")
 require("keybinds")
 require("workspaces")

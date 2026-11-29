@@ -241,9 +241,10 @@ blankwindow {
 /* Control Center (Panel Notifikasi) */
 .control-center {
   background: rgba(36, 39, 58, 0.95);
-  border: 1px solid #F5A9B8;
+  border: 4px solid #F5A9B8;
   border-radius: 0px;
   box-shadow: none;
+  margin-bottom: 100px;
 }
 
 .control-center .control-center-list {
