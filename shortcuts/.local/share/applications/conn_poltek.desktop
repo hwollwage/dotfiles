@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=konek wifi poltek
+GenericName=hotspot;jti;polinema;poltek;wifi;
+TryExec=nmcli
+Exec=sh -c "nmcli device wifi rescan && sleep 2 && nmcli device wifi connect JTI-POLINEMA || nmcli device wifi connect JTI-POLINEMA-2G"
+Terminal=false

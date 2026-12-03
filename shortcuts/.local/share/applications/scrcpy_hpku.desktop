@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Screencopy hpku (scrcpy)
+GenericName=scrcpy;screencopy;hpku;adb
+# Exec=/bin/sh -c "adb connect <tailscale>:5555 && scrcpy -s <tailscale>:5555"
+Icon=scrcpy
+Terminal=false
+Type=Application
+Categories=Utility;RemoteAccess;
+StartupNotify=false
+

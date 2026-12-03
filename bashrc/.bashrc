@@ -19,6 +19,7 @@ fi
 
 # ALIASES
 alias ls='ls --color=auto'
+alias ls='lsd'
 alias grep='grep --color=auto'
 alias esp='source ~/.config/esp/export-esp.sh'
 alias fetch='hyfetch'
