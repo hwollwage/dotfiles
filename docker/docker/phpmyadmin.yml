@@ -1,0 +1,19 @@
+services:
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: aphpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: amysql
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 64M
+      TZ: Asia/Jakarta
+    ports:
+      - "8080:80"
+    networks:
+      - anetwork
+
+networks:
+  anetwork: anetwork
+    name:
+    driver: bridge

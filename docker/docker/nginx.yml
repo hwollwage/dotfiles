@@ -1,0 +1,15 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: anginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ../nginx/html:/usr/share/nginx/html
+      - ../nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - anetwork

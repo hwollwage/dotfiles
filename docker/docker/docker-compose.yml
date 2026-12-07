@@ -1,0 +1,15 @@
+include:
+  - ./compose/mysql.yml
+  - ./compose/nginx.yml
+  - ./phpmyadmin.yml
+  - ./mongodb.yml
+  - ./postgresql.yml
+  - ./ubuntu.yml
+  - ./minecraft.yml
+
+networks:
+  anetwork:
+    driver: bridge
+
+volumes:
+  mysql_data:

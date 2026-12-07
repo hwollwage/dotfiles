@@ -48,5 +48,10 @@ cd ~/dotfiles/ && stow -n -v -R kitty rofi hypr 2>&1
 
 ### hyprlock
 <img src="imgs/hyprlock.png" width="400">
+
 ### swaync
 <img src="imgs/swaync.png" width="400">
+
+### rofi
+<img src="imgs/rofi.png" width="400">
+
