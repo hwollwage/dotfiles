@@ -1,0 +1,16 @@
+services:
+  ubuntu:
+    image: ubuntu:24.04
+    container_name: aubuntu
+    tty: true
+    stdin_open: true
+    volumes:
+      - ./ubuntu_workspace:/workspace
+    working_dir: /workspace
+    networks:
+      - anetwork
+
+networks:
+  app_network:
+    name: anetwork
+    driver: bridge

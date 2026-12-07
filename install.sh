@@ -15,6 +15,32 @@ echo -e "${BLUE} ~ dotfiles setup ${NC}\n"
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DOTFILES_DIR"
 
+# check os
+check_os() {
+  if [[ -f /etc/os-release ]]; then
+    . /etc/os-release
+    OS=$ID
+  else
+    OS=$(uname -s)
+  fi
+}
+check_os
+case "$OS" in
+
+arch)
+  echo "arch linux (btw), installing via pacman"
+  ;;
+ubuntu | debian)
+  echo "debian based, installing via apt"
+  ;;
+Darwin)
+  echo "macOS, installing via homebrew"
+  ;;
+*)
+  echo "unsupported os : $OS"
+  ;;
+esac
+
 PACKAGES_DIR="$DOTFILES_DIR/pkgs"
 
 if [ -d "$PACKAGES_DIR" ]; then
