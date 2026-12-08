@@ -3,6 +3,6 @@
 	email = hanzelputrawollwage@gmail.com
 [alias]
 	adog = log --all --decorate --oneline --graph
-	st = status -sb
+	st = status
 [core]
 	editor = vim

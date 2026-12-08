@@ -44,10 +44,10 @@ cd ~/dotfiles/ && stow -n -v -R kitty rofi hypr 2>&1
 
 ## preview
 ### ide (nvim)
-<img src="imgs/nvim.png" width="400">
+<img src="imgs/nvim.png" width="700">
 
 ### hyprlock
-<img src="imgs/hyprlock.png" width="400">
+<img src="imgs/hyprlock.png" width="700">
 
 ### swaync
 <img src="imgs/swaync.png" width="400">

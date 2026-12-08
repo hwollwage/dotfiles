@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=Hotspot HPku
-Keywords=hotspot;hp;redmi;wifi;hospot
+Keywords=hotspot;hp;redmi;wifi;hospot;host
 TryExec=nmcli
 Exec=sh -c "nmcli device wifi rescan && sleep 2 && nmcli device wifi connect iot_test"
 Terminal=false
