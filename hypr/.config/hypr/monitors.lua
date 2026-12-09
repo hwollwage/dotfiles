@@ -11,7 +11,8 @@ local is_mirrored = false
 
 local hdmi_opts = {
 	output = "HDMI-A-1",
-	mode = "1920x1080@100",
+	-- mode = "1920x1080@100",
+	mode = "preferred",
 	position = "auto",
 	scale = 1,
 	bitdepth = 10,

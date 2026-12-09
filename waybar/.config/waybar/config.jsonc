@@ -94,7 +94,8 @@
     "format-disconnected": "󰖪 ",
     "tooltip": true,
     "tooltip-format": "ST   : [ {signalStrength}dBm ]\nIF   : [ {ifname} ]\nSSID : [ {essid} ]  \nIP   : [ {ipaddr}/{cidr}]",
-    "on-click": "~/.config/waybar/scripts/nmtui.sh"
+    "on-click": "nmcli networking $(nmcli networking | grep -q 'enabled' && echo 'off' || echo 'on')",
+    "on-click-right": "~/.config/waybar/scripts/nmtui.sh"
   },
 
   "bluetooth": {
