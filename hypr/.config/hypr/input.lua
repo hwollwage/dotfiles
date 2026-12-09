@@ -15,5 +15,6 @@ hl.config({
 	},
 	misc = {
 		vrr = 0,
+		focus_on_activate = true,
 	},
 })

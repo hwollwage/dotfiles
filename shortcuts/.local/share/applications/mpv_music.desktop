@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=mpv music
+Icon=mpv
+TryExec=mpv
+Exec=mpv --no-video --loop-playlist=inf %U
+Keywords=mpv;media;player;video;audio;tv;
+Terminal=false
+Categories=AudioVideo;Audio;Video;Player;TV;
+MimeType=audio/mpeg;audio/flac;audio/ogg;audio/mp4;audio/wav;audio/aac;audio/opus;audio/x-vorbis+ogg;audio/x-flac;audio/x-wav;
+X-KDE-Protocols=appending,file,ftp,http,https,mms,mpv,rtmp,rtmps,rtmpt,rtmpts,rtp,rtsp,rtsps,sftp,srt,srtp,webdav,webdavs
+StartupWMClass=mpv
