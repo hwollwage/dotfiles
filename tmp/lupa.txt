@@ -1,43 +1,43 @@
-# 1. Hentikan semua proses milik edelweiss
-pkill -9 -u edelweiss
+# 1. Hentikan semua proses milik oaklynn
+pkill -9 -u oaklynn
 
 # 2. Ubah nama user, pindahkan home directory, dan ubah nama group
-usermod -l oaklynn -d /home/oaklynn -m edelweiss
-groupmod -n oaklynn edelweiss
+usermod -l oaklynn -d /home/oaklynn -m oaklynn
+groupmod -n oaklynn oaklynn
 
 # 3. Pastikan kepemilikan folder home sesuai
 chown -R oaklynn:oaklynn /home/oaklynn
 
 # 4. Rename file/folder dan ganti isi teks di dalam /home/oaklynn
-find /home/oaklynn/ -depth -name "*edelweiss*" -execdir bash -c 'mv "$1" "${1//edelweiss/oaklynn}"' _ {} \;
-grep -rlI "edelweiss" /home/oaklynn | xargs -r sed -i 's/edelweiss/oaklynn/g'
+find /home/oaklynn/ -depth -name "*oaklynn*" -execdir bash -c 'mv "$1" "${1//oaklynn/oaklynn}"' _ {} \;
+grep -rlI "oaklynn" /home/oaklynn | xargs -r sed -i 's/oaklynn/oaklynn/g'
 
 # 5. Perbaiki konfigurasi sudoers, ly, dan subuid/subgid
-mv /etc/sudoers.d/00_edelweiss /etc/sudoers.d/00_oaklynn
-sed -i 's/edelweiss/oaklynn/g' /etc/sudoers.d/00_oaklynn
+mv /etc/sudoers.d/00_oaklynn /etc/sudoers.d/00_oaklynn
+sed -i 's/oaklynn/oaklynn/g' /etc/sudoers.d/00_oaklynn
 chmod 440 /etc/sudoers.d/00_oaklynn
 
-sed -i 's/edelweiss/oaklynn/g' /etc/ly/save.txt
-sed -i 's/edelweiss/oaklynn/g' /etc/subuid /etc/subgid
+sed -i 's/oaklynn/oaklynn/g' /etc/ly/save.txt
+sed -i 's/oaklynn/oaklynn/g' /etc/subuid /etc/subgid
 
 # 6. Cek sisa-sisa nama lama di /etc (opsional, untuk verifikasi manual)
-grep -rnw '/etc/' -e 'edelweiss'
+grep -rnw '/etc/' -e 'oaklynn'
 
 
 enter root
-sudo pkill -u edelweiss
-sudo usermod -l oaklynn -d /home/oaklynn -m edelweiss
+sudo pkill -u oaklynn
+sudo usermod -l oaklynn -d /home/oaklynn -m oaklynn
 sudo userdel -r oaklynn
-sudo usermod -l oaklynn edelweiss
+sudo usermod -l oaklynn oaklynn
 sudo chown -R oaklynn:oaklynn /home/oaklynn
-find /home/oaklynn/ -depth -name "*edelweiss" -execdir bash -c 'mv "$1" "${1//edelweiss/oaklynn}"' _ {} \;
-grep -rlI "edelweiss" /home/oaklynn | xargs -r sed -i 's/edelweiss/oaklynn/g'
-sudo grep -rnw '/etc/' -e 'edelweiss'
-mv /etc/sudoers.d/00_edelweiss /etc/sddm.conf.d/00_oaklynn
-sed -i 's/edelweiss/oaklynn/g' /etc/sudoers.d/00_oaklynn
+find /home/oaklynn/ -depth -name "*oaklynn" -execdir bash -c 'mv "$1" "${1//oaklynn/oaklynn}"' _ {} \;
+grep -rlI "oaklynn" /home/oaklynn | xargs -r sed -i 's/oaklynn/oaklynn/g'
+sudo grep -rnw '/etc/' -e 'oaklynn'
+mv /etc/sudoers.d/00_oaklynn /etc/sddm.conf.d/00_oaklynn
+sed -i 's/oaklynn/oaklynn/g' /etc/sudoers.d/00_oaklynn
 chmod 440 /etc/sudoers.d/00_oaklynn
-sed -i 's/edelweiss/oaklynn' /etc/ly/save.txt
-sed -i 's/edelweiss/oaklynn' /etc/subuid /etc/subgid
+sed -i 's/oaklynn/oaklynn' /etc/ly/save.txt
+sed -i 's/oaklynn/oaklynn' /etc/subuid /etc/subgid
 
 // resize xterm (tmux)
 stty cols 150 rows 40
@@ -51,8 +51,8 @@ SKIN CONDITION -> ACNE, SCARS , HYPRPIGMENTATION, WRINKLES, REDNESS
 >> flutter new: fvm flutter create --project-name=(local) (github)
 >>
 >> rust new: cargo generate --git https://github.com/esp-rs/esp-idf-template cargo (cargo install espup, cargo-generate, ldproxy, espflash)
->> rsync -avz -e 'ssh -p 8022' /home/edelweiss/Downloads/ms3/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Download/ms3/
->> rsync -avz -e 'ssh -p 8022' --rsync-path="mkdir -p /data/data/com.termux/files/home/storage/shared/Downloads/memo && rsync" /home/edelweiss/Downloads/memo/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Downloads/memo/
+>> rsync -avz -e 'ssh -p 8022' /home/oaklynn/Downloads/ms3/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Download/ms3/
+>> rsync -avz -e 'ssh -p 8022' --rsync-path="mkdir -p /data/data/com.termux/files/home/storage/shared/Downloads/memo && rsync" /home/oaklynn/Downloads/memo/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Downloads/memo/
 >> waybar > /dev/null 2>&1 & disown
 >> find ~/Downloads/xas/ -type f -name '*_spotdown.org.mp3' -exec rename '_spotdown.org' '' {} +
 
@@ -82,9 +82,9 @@ SKIN CONDITION -> ACNE, SCARS , HYPRPIGMENTATION, WRINKLES, REDNESS
 >> flutter new: fvm flutter create --project-name=(local) (github)
 >>
 >> rust new: cargo generate --git https://github.com/esp-rs/esp-idf-template cargo (cargo install espup, cargo-generate, ldproxy, espflash)
->> rsync -avz -e 'ssh -p 8022' /home/edelweiss/Downloads/ms3/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Download/ms3/
+>> rsync -avz -e 'ssh -p 8022' /home/oaklynn/Downloads/ms3/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Download/ms3/
 >> rsync -avz -e 'ssh -p 8022' --rsync-path=mkdir -p /data/data/com.termux/files/home/storage/shared/Downloads/memo
-bash: rsync /home/edelweiss/Downloads/memo/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Downloads/memo/
+bash: rsync /home/oaklynn/Downloads/memo/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Downloads/memo/
 >> find ~/Downloads/memo/ -type f -name *_spotdown.org.mp3 -exec rename _spotdown.org  {} +
 
 
