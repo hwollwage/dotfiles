@@ -11,8 +11,8 @@
     "workbench.colorTheme": "One Dark Pro Darker",
     "editor.minimap.renderCharacters": false,
     "editor.minimap.enabled": false,
-    "emulator.emulatorPath": "/home/edelweiss/Android/Sdk/emulator",
-    "emulator.emulatorPathLinux": "/home/edelweiss/Android/Sdk/emulator",
+    "emulator.emulatorPath": "/home/oaklynn/Android/Sdk/emulator",
+    "emulator.emulatorPathLinux": "/home/oaklynn/Android/Sdk/emulator",
     "dart.hotReloadOnSave": "allIfDirty",
     "dart.flutterHotReloadOnSave": "allIfDirty",
     "dart.debugExternalPackageLibraries": false,
@@ -85,12 +85,12 @@
     "dart.previewFlutterUiGuidesCustomTracking": true,
     "dart.previewFlutterUiGuides": true,
     "cmake.environment": {
-        "PATH": "/home/edelweiss/.vscode/extensions/stmicroelectronics.stm32cube-ide-build-cmake-1.46.0-linux-x64/resources/cube-cmake/linux/x86_64:/home/edelweiss/.vscode/extensions/stmicroelectronics.stm32cube-ide-core-1.4.0-linux-x64/resources/binaries/linux/x86_64:${env.PATH}"
+        "PATH": "/home/oaklynn/.vscode/extensions/stmicroelectronics.stm32cube-ide-build-cmake-1.46.0-linux-x64/resources/cube-cmake/linux/x86_64:/home/oaklynn/.vscode/extensions/stmicroelectronics.stm32cube-ide-core-1.4.0-linux-x64/resources/binaries/linux/x86_64:${env.PATH}"
     },
     "debug.allowBreakpointsEverywhere": true,
     "explorer.confirmDelete": false,
     "workbench.experimental.modernUI": false,
-    "dart.sdkPath": "/home/edelweiss/fvm/versions/stable/bin/cache/dart-sdk",
+    "dart.sdkPath": "/home/oaklynn/fvm/versions/stable/bin/cache/dart-sdk",
     "editor.suggest.triggerSuggestOnTriggerCharacters": true,
     "editor.quickSuggestions": {
         "other": "on",
