@@ -67,3 +67,7 @@ hl.window_rule({ match = { class = "qalculate-gtk" }, float = true, size = { 200
 hl.window_rule({ match = { class = "^(Circuit JS1)$" }, float = true, size = { 800, 600 }, center = true })
 -- kde dolphin edit default app
 hl.window_rule({ match = { class = "^(org.kde.keditfiletype)$" }, float = true, size = { 800, 600 }, center = true })
+-- kate float
+hl.window_rule({ match = { class = "^(org.kde.kate)$" }, float = true, size = { 1200, 800 }, center = true })
+-- libreoffice override
+hl.window_rule({ match = { class = "^(libreoffice.*|soffice.*)$" }, suppress_event = "maximize fullscreen" })

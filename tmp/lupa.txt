@@ -1,17 +1,68 @@
+# 1. Hentikan semua proses milik edelweiss
+pkill -9 -u edelweiss
+
+# 2. Ubah nama user, pindahkan home directory, dan ubah nama group
+usermod -l oaklynn -d /home/oaklynn -m edelweiss
+groupmod -n oaklynn edelweiss
+
+# 3. Pastikan kepemilikan folder home sesuai
+chown -R oaklynn:oaklynn /home/oaklynn
+
+# 4. Rename file/folder dan ganti isi teks di dalam /home/oaklynn
+find /home/oaklynn/ -depth -name "*edelweiss*" -execdir bash -c 'mv "$1" "${1//edelweiss/oaklynn}"' _ {} \;
+grep -rlI "edelweiss" /home/oaklynn | xargs -r sed -i 's/edelweiss/oaklynn/g'
+
+# 5. Perbaiki konfigurasi sudoers, ly, dan subuid/subgid
+mv /etc/sudoers.d/00_edelweiss /etc/sudoers.d/00_oaklynn
+sed -i 's/edelweiss/oaklynn/g' /etc/sudoers.d/00_oaklynn
+chmod 440 /etc/sudoers.d/00_oaklynn
+
+sed -i 's/edelweiss/oaklynn/g' /etc/ly/save.txt
+sed -i 's/edelweiss/oaklynn/g' /etc/subuid /etc/subgid
+
+# 6. Cek sisa-sisa nama lama di /etc (opsional, untuk verifikasi manual)
+grep -rnw '/etc/' -e 'edelweiss'
+
+
+enter root
+sudo pkill -u edelweiss
+sudo usermod -l oaklynn -d /home/oaklynn -m edelweiss
+sudo userdel -r oaklynn
+sudo usermod -l oaklynn edelweiss
+sudo chown -R oaklynn:oaklynn /home/oaklynn
+find /home/oaklynn/ -depth -name "*edelweiss" -execdir bash -c 'mv "$1" "${1//edelweiss/oaklynn}"' _ {} \;
+grep -rlI "edelweiss" /home/oaklynn | xargs -r sed -i 's/edelweiss/oaklynn/g'
+sudo grep -rnw '/etc/' -e 'edelweiss'
+mv /etc/sudoers.d/00_edelweiss /etc/sddm.conf.d/00_oaklynn
+sed -i 's/edelweiss/oaklynn/g' /etc/sudoers.d/00_oaklynn
+chmod 440 /etc/sudoers.d/00_oaklynn
+sed -i 's/edelweiss/oaklynn' /etc/ly/save.txt
+sed -i 's/edelweiss/oaklynn' /etc/subuid /etc/subgid
+
+// resize xterm (tmux)
+stty cols 150 rows 40
+install xterm aja -> resize
+
+
 SKIN TYPE -> NORMAL, DRY ,OILY, COMBINATION
 SKIN CONDITION -> ACNE, SCARS , HYPRPIGMENTATION, WRINKLES, REDNESS
 
 >> iptables: sudo iptables -A INPUT -j LOG --log-level 4 --log-prefix AWAS
 >> flutter new: fvm flutter create --project-name=(local) (github)
+>>
 >> rust new: cargo generate --git https://github.com/esp-rs/esp-idf-template cargo (cargo install espup, cargo-generate, ldproxy, espflash)
+>> rsync -avz -e 'ssh -p 8022' /home/edelweiss/Downloads/ms3/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Download/ms3/
 >> rsync -avz -e 'ssh -p 8022' --rsync-path="mkdir -p /data/data/com.termux/files/home/storage/shared/Downloads/memo && rsync" /home/edelweiss/Downloads/memo/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Downloads/memo/
->> find ~/Downloads/memo/ -type f -name "*_spotdown.org.mp3" -exec rename "_spotdown.org" "" {} +
+>> waybar > /dev/null 2>&1 & disown
+>> find ~/Downloads/xas/ -type f -name '*_spotdown.org.mp3' -exec rename '_spotdown.org' '' {} +
 
 
+// <NUM>k for jumping nvim
 microphone waybar
 MINEGRUB INITRAMFS ERR: -> /etc/mkinitcpio.d/linux.preset
 mkinitcpio -P
 belajar XARGS & sed
+
 
 // ALLOW NAT VIRT
 sudo sysctl -w net.ipv4.ip_forward=1
@@ -24,3 +75,38 @@ sudo iptables -t nat -I POSTROUTING -s 192.168.122.0/24 ! -d 192.168.122.0/24 -j
 mkdir -p /tmp/gns3_vbox
 chmod 777 /tmp/gns3_vbox
 
+SKIN TYPE -> NORMAL, DRY ,OILY, COMBINATION
+SKIN CONDITION -> ACNE, SCARS , HYPRPIGMENTATION, WRINKLES, REDNESS
+
+>> iptables: sudo iptables -A INPUT -j LOG --log-level 4 --log-prefix AWAS
+>> flutter new: fvm flutter create --project-name=(local) (github)
+>>
+>> rust new: cargo generate --git https://github.com/esp-rs/esp-idf-template cargo (cargo install espup, cargo-generate, ldproxy, espflash)
+>> rsync -avz -e 'ssh -p 8022' /home/edelweiss/Downloads/ms3/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Download/ms3/
+>> rsync -avz -e 'ssh -p 8022' --rsync-path=mkdir -p /data/data/com.termux/files/home/storage/shared/Downloads/memo
+bash: rsync /home/edelweiss/Downloads/memo/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Downloads/memo/
+>> find ~/Downloads/memo/ -type f -name *_spotdown.org.mp3 -exec rename _spotdown.org  {} +
+
+
+MINEGRUB INITRAMFS ERR: -> /etc/mkinitcpio.d/linux.preset
+mkinitcpio -P
+belajar XARGS & sed
+
+
+// ALLOW NAT VIRT
+sudo sysctl -w net.ipv4.ip_forward=1
+
+sudo iptables -I FORWARD -i virbr0 -j ACCEPT
+sudo iptables -I FORWARD -o virbr0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+sudo iptables -t nat -I POSTROUTING -s 192.168.122.0/24 ! -d 192.168.122.0/24 -j MASQUERADE
+
+// vim multiple lines into 1
+J (shift+j)
+
+// change words in multiple line N replace em
+CTRL+V (VBLOCK) --> c --> masukin apa yg mau --> -/esc
+
+
+// gns3 stuck /tmp
+mkdir -p /tmp/gns3_vbox
+chmod 777 /tmp/gns3_vbox
