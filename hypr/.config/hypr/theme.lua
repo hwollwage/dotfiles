@@ -7,7 +7,7 @@ hl.config({
 		layout = "dwindle",
 		border_size = 4,
 		col = {
-			active_border = "rgb(F5A9B8)", --f968ae
+			active_border = "rgb(F5A9B8)", --F5A9B8
 			inactive_border = "rgb(848181)", --848181
 		},
 		gaps_out = { top = 1, right = 1, bottom = 1, left = 1 },

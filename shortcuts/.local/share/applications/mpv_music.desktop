@@ -3,10 +3,10 @@ Type=Application
 Name=mpv music
 Icon=mpv
 TryExec=mpv
-Exec=mpv --no-video --loop-playlist=inf %U
-Keywords=mpv;media;player;video;audio;tv;
+Exec=sh -c 'if [ -S /tmp/mpv-music.sock ] && printf "{ \"command\": [\"loadfile\", \"%s\", \"replace\"] }\n" "$1" | socat - /tmp/mpv-music.sock 2>/dev/null; then exit 0; else rm -f /tmp/mpv-music.sock; exec mpv --wayland-app-id=mpv-music --force-window=yes --loop-playlist=inf --input-ipc-server=/tmp/mpv-music.sock "$@"; fi' _ %U
 Terminal=false
 Categories=AudioVideo;Audio;Video;Player;TV;
 MimeType=audio/mpeg;audio/flac;audio/ogg;audio/mp4;audio/wav;audio/aac;audio/opus;audio/x-vorbis+ogg;audio/x-flac;audio/x-wav;
 X-KDE-Protocols=appending,file,ftp,http,https,mms,mpv,rtmp,rtmps,rtmpt,rtmpts,rtp,rtsp,rtsps,sftp,srt,srtp,webdav,webdavs
 StartupWMClass=mpv
+Keywords=mpv;media;player;video;audio;tv;
