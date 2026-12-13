@@ -1,3 +1,6 @@
+yiw -> ciw -> Ctrl+r 0 
+
+
 # 1. Hentikan semua proses milik oaklynn
 pkill -9 -u oaklynn
 

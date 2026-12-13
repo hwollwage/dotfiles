@@ -39,14 +39,20 @@ hl.window_rule({
 	center = true,
 	size = "600 700",
 })
+-- mpv music player
+hl.window_rule({
+	match = { class = "mpv-music" },
+	float = true,
+	size = { 195, 195 },
+	move = { "monitor_w * 0.89", "monitor_h * 0.05" },
+	pin = true,
+})
 -- gnome clocks / alarm
 hl.window_rule({ match = { class = "org.gnome.clocks" }, float = true, size = { 400, 500 }, center = true })
 -- display picker (obs, zoom, etc)
 hl.window_rule({ match = { class = "hyprland-share-picker" }, float = true, size = { 400, 500 }, center = true })
 -- archive manager fileroller
 hl.window_rule({ match = { class = "org.gnome.FileRoller" }, float = true, size = { 800, 600 }, center = true })
--- mpv music player
-hl.window_rule({ match = { class = "mpv-music" }, float = true, size = { 195, 195 }, center = true, pin = true })
 -- mpv video player
 hl.window_rule({ match = { class = "mpv" }, float = true, size = { 1280, 720 }, center = true, pin = true })
 -- kde passwd popup
