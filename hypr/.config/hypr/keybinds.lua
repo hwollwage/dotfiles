@@ -20,6 +20,13 @@ hl.bind(
 	)
 )
 
+-- hl.bind(
+-- 	"ALT + X",
+-- 	hl.dsp.exec_cmd(
+-- 		'sh -c "pkill slurp; pkill hyprpicker; hyprshot -m region --freeze -o ~/Pictures/Screenshots_hypr/"'
+-- 	)
+-- )
+
 hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind("SUPER + period", hl.dsp.exec_cmd("emote"))
