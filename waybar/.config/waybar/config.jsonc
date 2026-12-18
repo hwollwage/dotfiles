@@ -2,18 +2,14 @@
   "layer": "top",
   "position": "top",
   "height": 35,
-  "modules-left": [
-    "custom/os-icon",
-    "hyprland/workspaces",
-    "custom/quotes"
-  ],
+  "modules-left": [ "hyprland/workspaces"],
   "modules-center": ["custom/spotify"],
-  "modules-right": ["custom/touchscreen", "bluetooth", "network", "custom/eject", "pulseaudio#microphone", "pulseaudio", "backlight", "battery", "clock", "custom/notification", "tray", "custom/power"],
+  "modules-right": ["custom/runapp", "custom/touchscreen", "bluetooth", "network", "custom/eject", "pulseaudio#microphone", "pulseaudio", "backlight", "battery", "clock", "custom/notification", "tray", "custom/power"],
 
-  "custom/quotes": {
-    "format": "{}",
-    "tooltip": false,
-    "exec": "~/.config/waybar/scripts/quotes.sh"
+  "custom/runapp": {
+    "format": "",
+    "on-click": "pkill -x rofi || rofi -show drun",
+    "tooltip": false
   },
 
   "custom/notification": {
@@ -58,9 +54,11 @@
     "tooltip": false
   },
 
+
   "custom/eject": {
-    "format": " ",
-    "exec": "lsblk -no MOUNTPOINTS /dev/sda1 | grep -q / && echo '{\"text\": \"   Eject Ventoy\", \"tooltip\": \"Status: MOUNTED\\nclick to unmount\", \"class\": \"mounted\"}' || echo '{\"text\": \"\", \"tooltip\": \"Status: SAFE TO PULL\", \"class\": \"unmounted\"}'",
+    "format": " {}",
+    "exec": "lsblk -no MOUNTPOINTS /dev/sda1 | grep -q / && echo '{\"text\": \" Eject Ventoy\", \"tooltip\": \"Status: MOUNTED\\nclick to unmount\", \"class\": \"mounted\"}' || echo '{\"text\": \"\", \"tooltip\": \"Status: SAFE TO PULL\", \"class\": \"unmounted\"}'",
+    "exec-if": "test -b /dev/sda1",
     "return-type": "json",
     "interval": 5,
     "on-click": "udiskie-umount /dev/sda1 && udisksctl power-off -b /dev/sda && notify-send Pendrive unmounted",
@@ -119,7 +117,7 @@
       "default": ["󰕿", "󰖀", "󰕾"]
     },
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-    "on-click-right": "pavucontrol"
+    "on-click-right": "pkill -9 pavucontrol || pavucontrol"
   },
 
   "pulseaudio#microphone": {
@@ -127,7 +125,7 @@
     "format-source": "󰍬",
     "format-source-muted": "󰍭",
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
-    "on-click-right": "pavucontrol"
+    "on-click-right": "pkill -9 pavucontrol || pavucontrol"
   },
 
   "backlight": {
@@ -142,15 +140,16 @@
 
   "battery": {
     "states": {
-      "warning": 30,
-      "critical": 15,
+      "warning": 40,
+      "critical": 25,
     },
     "format": "{icon} {capacity}%",
-    "format-charging": "󰂋 {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
     "format-plugged": "{icon} {capacity}%",
-    "format-full": "󰂋 {capacity}%",
-    "format-icons": ["󰁻", "󰁾", "󰂀", "󰂂"],
-    "interval": 5
+    "format-full": "󰂄 {capacity}%",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "interval": 5,
+    "on-click": "$HOME/.config/waybar/scripts/power_profile.sh"
   }
 }
 
