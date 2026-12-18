@@ -4,14 +4,9 @@
   font-weight: bold;
 }
 
-#cpu, #memory, #network, #pulseaudio, #pulseaudio\.microphone, #bluetooth, #custom-eject, #battery, #tray, #clock, #custom-power, #custom-touchscreen, #custom-notification {
+#cpu, #memory, #network, #pulseaudio, #pulseaudio\.microphone, #bluetooth, #custom-eject, #battery, #tray, #clock, #custom-power, #custom-touchscreen, #custom-notification, #custom-runapp {
   margin-left: 12px;
   margin-right: 12px;
-}
-
-#custom-quotes {
-  margin-left: 20px;
-  margin-right: 10px;
 }
 
 #custom-spotify {
