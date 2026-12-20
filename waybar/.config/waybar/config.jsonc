@@ -1,10 +1,27 @@
 {
+  "include": [
+    "~/.config/waybar/battery-tooltip.jsonc"
+  ],
   "layer": "top",
   "position": "top",
   "height": 35,
   "modules-left": [ "hyprland/workspaces"],
   "modules-center": ["custom/spotify"],
-  "modules-right": ["custom/runapp", "custom/touchscreen", "bluetooth", "network", "custom/eject", "pulseaudio#microphone", "pulseaudio", "backlight", "battery", "clock", "custom/notification", "tray", "custom/power"],
+  "modules-right": [
+    "custom/eject",
+    "custom/runapp",
+    "custom/touchscreen",
+    "bluetooth",
+    "network",
+    "pulseaudio#microphone",
+    "pulseaudio",
+    "backlight",
+    "battery",
+    "clock",
+    "custom/notification",
+    "tray",
+    "custom/power"
+  ],
 
   "custom/runapp": {
     "format": "",
@@ -35,15 +52,15 @@
   },
 
   "custom/touchscreen": {
-    "exec": "$HOME/.config/waybar/scripts/touch_screen.sh",
-    "on-click": "$HOME/.config/waybar/scripts/touch_screen.sh toggle",
+    "exec": "~/.config/waybar/scripts/touch_screen.sh",
+    "on-click": "~/.config/waybar/scripts/touch_screen.sh toggle",
     "interval": 1,
     "return-type": "json",
     "tooltip": true
   },
 
   "custom/spotify": {
-    "format": "󰝚 {}",
+    "format": "󰎇 {}",
     "max-length": 40,
     "interval": 1,
     "exec": "playerctl --player=spotify,mpv metadata --format '{{ artist }} ~ {{ title }}' | sed 's/^ - //'",
@@ -75,7 +92,7 @@
   "clock": {
     "format": "{:%d/%m ~ %H:%M}",
     "tooltip": true,
-    "tooltip-format": "{:%d %B %Y  ~  %H:%M}",
+    "tooltip-format": "{:%d %B %Y ~ %H:%M}",
     "on-click": "gsimplecal"
   },
 
@@ -87,18 +104,20 @@
 
   "network": {
     "interval": 2,
-    "format-wifi": "󰖩 ",
-    "format-ethernet": "󰈀 ",
-    "format-disconnected": "󰖪 ",
+    "format-wifi": "󰖩",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰖪",
     "tooltip": true,
-    "tooltip-format": "ST   : [ {signalStrength}dBm ]\nIF   : [ {ifname} ]\nSSID : [ {essid} ]  \nIP   : [ {ipaddr}/{cidr}]",
+    "tooltip-format-disconnected": "Stat : [ OFF ]",
+    "tooltip-format": "Stat : [ ON ]\nDBM  : [ {signalStrength}dBm ]\nIF   : [ {ifname} ]\nSSID : [ {essid} ]  \nIP   : [ {ipaddr}/{cidr}]",
     "on-click": "nmcli networking $(nmcli networking | grep -q 'enabled' && echo 'off' || echo 'on')",
-    "on-click-right": "~/.config/waybar/scripts/nmtui.sh"
+    "on-click-right": "~/.config/waybar/scripts/nmtui.sh",
+    "on-click-middle": "ip -4 route get 1.1.1.1 | awk '{for(i=1;i<=NF;i++) if($i==\"src\") print $(i+1)}' | tr -d '\\n' | wl-copy"
   },
 
   "bluetooth": {
     "format": "󰂯",
-    "format-connected": "󰂱 ",
+    "format-connected": "󰂱",
     "format-connected-battery": "󰂱 {device_battery_percentage}%",
     "format-disabled": "󰂲",
     "format-off": "󰂲",
@@ -112,10 +131,12 @@
 
   "pulseaudio": {
     "format": "{icon} {volume}%",
-    "format-muted": "󰝟 Muted",
+    "format-muted": "󰝟 Mut",
     "format-icons": {
       "default": ["󰕿", "󰖀", "󰕾"]
     },
+    "tooltip": true,
+    "tooltip-format": "Audio Vol : {volume}%\nSource : {source_desc}",
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "on-click-right": "pkill -9 pavucontrol || pavucontrol"
   },
@@ -124,6 +145,8 @@
     "format": "{format_source}",
     "format-source": "󰍬",
     "format-source-muted": "󰍭",
+    "tooltip": true,
+    "tooltip-format": "Mic Vol :  {volume}%\nSource  :  {source_desc}",
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
     "on-click-right": "pkill -9 pavucontrol || pavucontrol"
   },
@@ -149,7 +172,9 @@
     "format-full": "󰂄 {capacity}%",
     "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
     "interval": 5,
-    "on-click": "$HOME/.config/waybar/scripts/power_profile.sh"
+    "on-click": "~/.config/waybar/scripts/power_profile.sh",
+    "tooltip": true,
+    "tooltip-format": "Profile: POWER SAVER",
   }
 }
 

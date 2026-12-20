@@ -7,7 +7,7 @@ return {
     },
     hooks = {
       post_activity = function(opts, activity)
-        activity.assets.small_text = "go fuck yourself"
+        activity.assets.small_text = "boymoder tidur besok hina Dr. Ray Blanchard lagi 😹"
       end,
     },
     display = {

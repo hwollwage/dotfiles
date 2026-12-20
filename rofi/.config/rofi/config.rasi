@@ -91,7 +91,7 @@ element normal.normal {
 }
 
 element alternate.normal {
-  background-color: @alt-color;
+  background-color: transparent;
   text-color: @fg-color;
 }
 

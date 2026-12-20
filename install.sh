@@ -28,13 +28,13 @@ check_os
 case "$OS" in
 
 arch)
-  echo "arch linux (btw), installing via pacman"
+  echo "you use arch (btw), installing via pacman..."
   ;;
 ubuntu | debian)
-  echo "debian based, installing via apt"
+  echo "debian based, installing via apt..."
   ;;
 Darwin)
-  echo "macOS, installing via homebrew"
+  echo "macOS, installing via homebrew..."
   ;;
 *)
   echo "unsupported os : $OS"

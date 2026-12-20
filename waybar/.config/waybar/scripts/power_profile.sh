@@ -1,17 +1,23 @@
 #!/bin/bash
+CONFIG="$HOME/.config/waybar/battery-tooltip.jsonc"
 current=$(powerprofilesctl get)
 
 case $current in
 "power-saver")
   powerprofilesctl set balanced
-  notify-send -u low "Power Profile" "Mode: Balanced "
+  sed -i 's/"tooltip-format": "Profile: [^"]*"/"tooltip-format": "Profile: BALANCED"/' "$CONFIG"
+  notify-send -u low "Power Profile" "Mode: BALANCED "
   ;;
 "balanced")
   powerprofilesctl set performance
-  notify-send -u low "Power Profile" "Mode: Performance "
+  sed -i 's/"tooltip-format": "Profile: [^"]*"/"tooltip-format": "Profile: PERFORMANCE"/' "$CONFIG"
+  notify-send -u low "Power Profile" "Mode: PERFORMANCE "
   ;;
 *)
   powerprofilesctl set power-saver
-  notify-send -u low "Power Profile" "Mode: Power Saver "
+  sed -i 's/"tooltip-format": "Profile: [^"]*"/"tooltip-format": "Profile: POWER SAVER"/' "$CONFIG"
+  notify-send -u low "Power Profile" "Mode: POWER SAVER "
   ;;
 esac
+
+pkill -SIGUSR2 waybar

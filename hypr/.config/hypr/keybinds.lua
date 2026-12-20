@@ -9,23 +9,15 @@ hl.bind("SUPER + Q", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager))
 
 -- app exec
+hl.bind("SUPER + Z", hl.dsp.exec_cmd("woomer"))
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind("SUPER + V", hl.dsp.exec_cmd("copyq toggle"))
 hl.bind("SUPER + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind("SUPER + 0", hl.dsp.exec_cmd("wlogout"), { locked = true })
 hl.bind(
 	"PRINT",
-	hl.dsp.exec_cmd(
-		'sh -c "pkill slurp; pkill hyprpicker; hyprshot -m region --freeze -o ~/Pictures/Screenshots_hypr/"'
-	)
+	hl.dsp.exec_cmd('sh -c "pkill hyprpicker; hyprshot -m region --freeze -o ~/Pictures/Screenshots_hypr/"')
 )
-
--- hl.bind(
--- 	"ALT + X",
--- 	hl.dsp.exec_cmd(
--- 		'sh -c "pkill slurp; pkill hyprpicker; hyprshot -m region --freeze -o ~/Pictures/Screenshots_hypr/"'
--- 	)
--- )
 
 hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
