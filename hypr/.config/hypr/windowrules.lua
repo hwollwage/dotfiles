@@ -77,3 +77,5 @@ hl.window_rule({ match = { class = "^(org.kde.keditfiletype)$" }, float = true, 
 hl.window_rule({ match = { class = "^(org.kde.kate)$" }, float = true, size = { 1200, 800 }, center = true })
 -- libreoffice override
 hl.window_rule({ match = { class = "^(libreoffice.*|soffice.*)$" }, suppress_event = "maximize fullscreen" })
+-- emote stay focus
+hl.window_rule({ match = { class = "^(emote)$" }, float = true, stay_focused = true, center = true })

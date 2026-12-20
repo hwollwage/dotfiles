@@ -1,0 +1,7 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Logout
+Keywords=logout
+Exec=sh -c "loginctl terminate-user $USER || hyprctl dispatch exit"
+Terminal=false

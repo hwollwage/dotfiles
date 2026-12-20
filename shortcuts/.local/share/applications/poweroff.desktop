@@ -1,0 +1,7 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Poweroff
+Exec=sh -c "systemctl poweroff"
+Terminal=false
+Keywords=poweroff;shutdown

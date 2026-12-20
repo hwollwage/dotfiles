@@ -6,20 +6,30 @@
 [[ $- != *i* ]] && return
 
 # SSH AGENT
-if [ -z "$SSH_AUTH_SOCK" ]; then
-  eval "$(ssh-agent -s)" >/dev/null
-  ssh-add ~/.ssh/hwollwage >/dev/null 2>&1
-  ssh-add ~/.ssh/hwollwage-gitlab >/dev/null 2>&1
+if ! pgrep -u "$USER" ssh-agent >/dev/null; then
+  ssh-agent -t 8h >"$XDG_RUNTIME_DIR/ssh-agent.env"
+fi
+
+if [[ -z "$SSH_AUTH_SOCK" && -f "$XDG_RUNTIME_DIR/ssh-agent.env" ]]; then
+  # shellcheck source=/dev/null
+  source "$XDG_RUNTIME_DIR/ssh-agent.env" >/dev/null
+  ssh-add -q ~/.ssh/hwollwage ~/.ssh/hwollwage-gitlab 2>/dev/null
 fi
 
 # ENABLE BASH COMPLETION
 if [[ -r /usr/share/bash-completion/bash_completion ]]; then
   . /usr/share/bash-completion/bash_completion
+else
+  echo "bash-completion not installed: sudo pacman -S bash-completion"
 fi
 
 # ALIASES
-alias ls='ls --color=auto'
-alias ls='lsd'
+if command -v lsd >/dev/null 2>&1; then
+  alias ls='lsd'
+else
+  alias ls='ls --color=auto'
+fi
+
 alias grep='grep --color=auto'
 alias esp='source ~/.config/esp/export-esp.sh'
 alias fetch='hyfetch'
@@ -27,17 +37,15 @@ alias h='history'
 alias adog='git log --all --decorate --oneline --graph'
 alias open='xdg-open'
 alias srcbash='source ~/.bashrc'
-alias src='source'
 alias ex='exit'
 alias exi='exit'
-alias sht='systemctl poweroff'
-alias rbt='reboot'
 alias CD='cd'
 alias LS='ls'
+alias reboot='systemctl reboot'
+alias poweroff='systemctl poweroff'
+alias logout='hyprctl dispatch exit'
 alias rst='reset'
 alias RST='reset'
-alias cls='clear'
-alias logout='hyprctl dispatch exit'
 alias ..='cd ..'
 alias ...='cd ../../'
 alias ....='cd ../../../'

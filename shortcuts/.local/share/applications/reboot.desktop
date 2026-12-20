@@ -1,0 +1,7 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Reboot
+Exec=sh -c "systemctl reboot"
+Terminal=false
+Keywords=reboot;restart;
