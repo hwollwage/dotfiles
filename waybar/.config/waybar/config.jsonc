@@ -6,7 +6,7 @@
   "position": "top",
   "height": 35,
   "modules-left": [ "hyprland/workspaces"],
-  "modules-center": ["custom/spotify"],
+  "modules-center": ["custom/music"],
   "modules-right": [
     "custom/eject",
     "custom/runapp",
@@ -59,7 +59,7 @@
     "tooltip": true
   },
 
-  "custom/spotify": {
+  "custom/music": {
     "format": "󰎇 {}",
     "max-length": 40,
     "interval": 1,
@@ -74,7 +74,7 @@
 
   "custom/eject": {
     "format": " {}",
-    "exec": "lsblk -no MOUNTPOINTS /dev/sda1 | grep -q / && echo '{\"text\": \" Eject Ventoy\", \"tooltip\": \"Status: MOUNTED\\nclick to unmount\", \"class\": \"mounted\"}' || echo '{\"text\": \"\", \"tooltip\": \"Status: SAFE TO PULL\", \"class\": \"unmounted\"}'",
+    "exec": "lsblk -no MOUNTPOINTS /dev/sda1 | grep -q / && echo '{\"tooltip\": \"Status: MOUNTED\\nclick to unmount\", \"class\": \"mounted\"}' || echo '{\"text\": \"\", \"tooltip\": \"Status: SAFE TO PULL\", \"class\": \"unmounted\"}'",
     "exec-if": "test -b /dev/sda1",
     "return-type": "json",
     "interval": 5,

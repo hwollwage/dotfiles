@@ -2,44 +2,32 @@
 # sudo stow --no-folding -v -d ~/dotfiles -t /etc etc
 # sudo cp ~/dotfiles/scripts/usb-notify.sh /usr/local/bin/ for future rules.d
 
-set -e
+set -euo pipefail
 
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
 YELLOW='\033[1;33m'
-# RED='\033[0;31m'
+RED='\033[0;31m'
 NC='\033[0m'
+
+info() { echo -e "${BLUE}[*] $*${NC}"; }
+step() { echo -e "${YELLOW}[->] $*${NC}"; }
+ok() { echo -e "${GREEN}[] $*${NC}"; }
+warn() { echo -e "${YELLOW}[!] $*${NC}"; }
+die() {
+  echo -e "${RED}[x] $*${NC}" >&2
+  exit 1
+}
 
 echo -e "${BLUE} ~ dotfiles setup ${NC}\n"
 
+if [ "$EUID" -eq 0 ]; then
+  die "dont run as root, use regular user"
+fi
+command -v pacman >/dev/null 2>&1 || die "this script only for arch (btw)"
+
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DOTFILES_DIR"
-
-# check os
-check_os() {
-  if [[ -f /etc/os-release ]]; then
-    . /etc/os-release
-    OS=$ID
-  else
-    OS=$(uname -s)
-  fi
-}
-check_os
-case "$OS" in
-
-arch)
-  echo "you use arch (btw), installing via pacman..."
-  ;;
-ubuntu | debian)
-  echo "debian based, installing via apt..."
-  ;;
-Darwin)
-  echo "macOS, installing via homebrew..."
-  ;;
-*)
-  echo "unsupported os : $OS"
-  ;;
-esac
 
 PACKAGES_DIR="$DOTFILES_DIR/pkgs"
 
