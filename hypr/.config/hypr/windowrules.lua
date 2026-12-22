@@ -10,10 +10,12 @@ hl.animation({ leaf = "layers", enabled = true, speed = 0.5, bezier = "default" 
 
 -- copyq rules float, size, pos
 hl.window_rule({
-	match = { class = "^(com\\.github\\.hluk\\.copyq)$" },
+	-- match = { class = "^(com\\.github\\.hluk\\.copyq)$" },
+	match = { class = "^(copyq)$" },
 	float = true,
 	size = "600 700",
 	move = "35% 30%",
+	center = true,
 })
 
 -- pip brave
@@ -25,7 +27,7 @@ hl.window_rule({
 	pin = true,
 })
 
--- dolphin prop
+-- dolphin properties
 hl.window_rule({
 	match = { class = "^(org\\.kde\\.dolphin)$", title = "^(Properties for .*)$" },
 	float = true,
