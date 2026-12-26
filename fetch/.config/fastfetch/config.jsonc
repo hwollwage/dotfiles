@@ -35,7 +35,6 @@
       "key": "Display"
     },
 
-    "brightness",
     "battery",
     "poweradapter",
     "bluetooth",
@@ -50,12 +49,7 @@
       "format": "{user-name}@{host-name}"
     },
     "os",
-    "kernel",
     "de",
-    {
-      "type": "lm",
-      "key": "LM"
-    },
     {
       "type": "wm",
       "key": "WM"
@@ -67,11 +61,6 @@
     },
 
     "uptime",
-    {
-      "type": "custom",
-      "key": "Hon",
-      "format": "just get bangs hon"
-    },
     {
       "type": "custom", // InformationEnd
       "format": "└{$1}──────────{$1}┘"

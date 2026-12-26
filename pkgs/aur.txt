@@ -1,5 +1,6 @@
 anydesk-bin
 archlinux-java-run
+bluetui
 brave-bin
 circuitjs-bin
 dynamips
@@ -9,6 +10,7 @@ konsave
 legacy-launcher
 mongodb-compass-bin
 packettracer
+pacseek
 postman-bin
 psad
 qdiskinfo
@@ -16,4 +18,4 @@ spotify
 ubridge
 vpcs
 winbox
-yay
+wlogout

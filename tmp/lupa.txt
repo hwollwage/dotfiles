@@ -1,3 +1,19 @@
+lscpu | grep -iE "model name|socket|core|thread"
+sudo dmidecode -t memory -t bios | awk -v RS="" '/Size: [0-9=+/'(--list-types)
+lspci & lsusb
+sudo smartctl -a /dev/nvme...
+lsblk
+grep -H . /sys/class/power_supply/BAT*/{manufacturer,cycle_count,energy_full_design,energy_full,status}
+grep -H . /sys/class/power_supply/BAT*/* 2>/dev/null
+dmesg -T --level=err,warn
+rfkill list
+speaker-test -c 2 -t wav
+hexdump /dev/input/event0 (evtest)
+
+
+
+
+
 # 1. Hentikan semua proses milik oaklynn
 pkill -9 -u oaklynn
 

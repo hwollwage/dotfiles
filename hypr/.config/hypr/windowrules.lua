@@ -10,11 +10,11 @@ hl.animation({ leaf = "layers", enabled = true, speed = 0.5, bezier = "default" 
 
 -- copyq rules float, size, pos
 hl.window_rule({
-	-- match = { class = "^(com\\.github\\.hluk\\.copyq)$" },
-	match = { class = "^(copyq)$" },
+	match = { class = "^(com\\.github\\.hluk\\.copyq)$" },
+	-- match = { class = "^(copyq)$" },
 	float = true,
 	size = "600 700",
-	move = "35% 30%",
+	-- move = "35% 30%",
 	center = true,
 })
 
@@ -33,6 +33,7 @@ hl.window_rule({
 	float = true,
 	size = "400 500",
 	center = true,
+	stay_focused = true,
 })
 -- brave-popup
 hl.window_rule({
@@ -49,6 +50,8 @@ hl.window_rule({
 	move = { "monitor_w * 0.89", "monitor_h * 0.05" },
 	pin = true,
 })
+-- qdisk
+hl.window_rule({ match = { class = "^(QDiskInfo)$" }, float = true, size = { 800, 600 }, center = true })
 -- gnome clocks / alarm
 hl.window_rule({ match = { class = "org.gnome.clocks" }, float = true, size = { 400, 500 }, center = true })
 -- display picker (obs, zoom, etc)
@@ -70,7 +73,7 @@ hl.window_rule({ match = { class = "org.pulseaudio.pavucontrol" }, float = true,
 -- bluetooth tui
 hl.window_rule({ match = { class = "^(floating-bluetui)$" }, float = true, size = { 700, 400 }, center = true })
 -- calculator (qalculate-gtk)
-hl.window_rule({ match = { class = "qalculate-gtk" }, float = true, size = { 200, 250 }, center = true, pin = true })
+hl.window_rule({ match = { class = "qalculate-gtk" }, float = true, size = { 200, 250 }, center = true })
 -- circuitjs
 hl.window_rule({ match = { class = "^(Circuit JS1)$" }, float = true, size = { 800, 600 }, center = true })
 -- kde dolphin edit default app
