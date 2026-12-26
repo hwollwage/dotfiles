@@ -10,13 +10,13 @@
 <img src="imgs/rofi.png" height=400>
 
 ### install (not quite ready)
-```json
+```bash
 git clone https://github.com/hwollwage/dotfiles
 ```
-```json
+```bash
 sudo pacman -S base-devel git stow
 ```
 ### dry run
-```json
+```bash
 stow -R -nv
 ```
