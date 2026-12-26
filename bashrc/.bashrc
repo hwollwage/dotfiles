@@ -49,7 +49,8 @@ alias RST='reset'
 alias ..='cd ..'
 alias ...='cd ../../'
 alias ....='cd ../../../'
-PS1='[\u@\h \W]\$ '
+alias .....='cd ../../../'
+# PS1='[\u@\h \W]\$ '
 
 # EVAL
 eval "$(starship init bash)"
@@ -58,6 +59,8 @@ eval "$(fzf --bash)"
 # DISABLE TERMINAL BELL
 bind 'set bell-style none'
 
+export EDITOR=vim
+export VISUAL=vim
 export LS_COLORS="$LS_COLORS:di=01;38;2;91;206;250:fi=00;38;2;255;255;255"
 export HISTTIMEFORMAT="%d %b %H:%M  "
 export HISTSIZE=-1
@@ -73,3 +76,7 @@ export LIBCLANG_PATH="/home/oaklynn/.rustup/toolchains/esp/xtensa-esp32-elf-clan
 export PATH="/home/oaklynn/.rustup/toolchains/esp/xtensa-esp-elf/esp-15.2.0_20250920/xtensa-esp-elf/bin:$PATH"
 export PATH=$PATH:/home/oaklynn/.spicetify
 export PATH=$PATH:~/.spicetify
+
+checkuser() {
+  awk -F: '$3 >= 1000 && $1 != "nobody" {print $1 " -> " $3}' /etc/passwd
+}

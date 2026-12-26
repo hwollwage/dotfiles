@@ -11,6 +11,7 @@ Arch = "  "
 
 [directory]
 format = " [$path]($style) "
+truncate_to_repo = false
 
 [directory.substitutions]
 "Documents" = "󰈙 "

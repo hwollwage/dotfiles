@@ -1,66 +1,102 @@
-bash-completion
-hyprland
 7zip
-cn-jp-kr-font
-gsimpcelcal
 base-devel
-brightnessctl usbutils
+bash-completion
+bat
+bind
+bluetui
+bluez
+bluez-utils
+brightnessctl
 cava
 copyq
-file-roller
-discord
-hypridle hyprlock hyprpaper hyprpicker hyprshot
-pipewire wireplumber pavucontrol gst-plugins-base gst-plugins-good gnome-clocks
-bluez bluez-utils bluetui
-kitty
-gimp kolourpaint
-docker
-fastfetch hyfetch htop
-cups hplip hp print
-thunar
-dolphin
-gparted
-gwenview
-kate
-scrcpy
-ly lockscreen
-libreoffice-fresh
-dns dhcp client net-tools nmap tcpdump wireshark
-kamaso obs studio
-fvm flutter nodejs ansible python php php-fpm phph-pgsql php-sqlite phpmyadmin nginx , nodejs, (DOCKER) _> pgadmin4, mongodb, mysql, ngin, phpmyadmin, postgres, redis, ubuntu, postgresql
-nano nvim vim
-gns3-gui gns3-server libvirt ubridge dynamips vpcs
-tldr
-xdg-desktop-portal qt6-wayland
-zram-generator
-zip
-flatpak _ sober roblox
-telegrarm
-samba
-rofi
-scrcpy
-stow
-git-crypt
 cpu-x
-pacseek
+cups
+discord
+docker
+docker-compose
+dolphin
+dynamips
+ethtool
+fastfetch
+file-roller
+flatpak
+gimp
 github-cli
+gnome-clocks
+gns3-gui
+gns3-server
+gparted
+gsimplecal
+gst-plugins-base
+gst-plugins-good
+gwenview
+hplip
+htop
+hyfetch
+hypridle
+hyprland
+hyprlock
+hyprpaper
+hyprpicker
+hyprshot
+jq
+kate
+kitty
+kolourpaint
+libreoffice-fresh
+libvirt
+ly
+mtr
+net-tools
+network-manager-applet
+nmap
+noto-fonts-cjk
+nvim
+obs-studio
+openssh
+pacman-contrib
+pacseek
+pavucontrol
+pipewire
+pipewire-audio
+pipewire-pulse
+polkit-kde-agent
 qalculate-gtk
-samba
+qt6-wayland
+reflector
 rofi
+rsync
+samba
 scrcpy
-stow
-timeshift
-ttf-firacode jetbrainmono NERD
-virtual box
-waybar
-tmux
-yt-dlp
-k-alarm ???
-wine wine-mono wine-gecko winetricks
+smartmontool
+socat
 starship
+stow
 swaync
-wlogout
-archlinux-java-run
-bat
-wtype
+tcpdump
+telegrarm-desktop
+timeshift
+tldr
+tmux
+ttf-firacode-nerd
+ttf-jetbrains-mono-nerd
+ubridge
+usbutils
+vim
+virtualbox
+vpcs
+waybar
+wine
+wine-gecko
+winetricks
+wireplumber
+wireshark-qt
 wl-clipboard
+wtype
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+xdg-desktop-portal-hyprland
+yq
+yt-dlp
+zip
+zram-generator
