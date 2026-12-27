@@ -50,6 +50,13 @@ hl.window_rule({
 	move = { "monitor_w * 0.89", "monitor_h * 0.05" },
 	pin = true,
 })
+-- vbox settings
+hl.window_rule({
+	match = { class = "^(VirtualBox)$", title = "^(.* - Settings)$" },
+	float = true,
+	size = { 800, 600 },
+	center = true,
+})
 -- qdisk
 hl.window_rule({ match = { class = "^(QDiskInfo)$" }, float = true, size = { 800, 600 }, center = true })
 -- gnome clocks / alarm
