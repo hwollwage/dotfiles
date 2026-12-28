@@ -1,0 +1,8 @@
+grub
+efibootmgr
+sudo
+btrfs-progs
+vim
+git
+base-devel
+networkmanager
