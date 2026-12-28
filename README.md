@@ -14,9 +14,9 @@
 git clone https://github.com/hwollwage/dotfiles
 ```
 ```bash
-sudo pacman -S base-devel git stow
+sudo pacman -S stow
 ```
 ### dry run
 ```bash
-stow -R -nv
+stow -R -nv hypr rofi nvim
 ```

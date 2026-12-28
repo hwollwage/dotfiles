@@ -50,10 +50,26 @@ hl.window_rule({
 	move = { "monitor_w * 0.89", "monitor_h * 0.05" },
 	pin = true,
 })
--- vbox settings
+-- vbox
 hl.window_rule({
-	match = { class = "^(VirtualBox)$", title = "^(.* - Settings)$" },
+	match = {
+		class = "^(VirtualBox)$",
+		title = "negative:^(Oracle VirtualBox Manager)$",
+	},
 	float = true,
+})
+hl.window_rule({
+	match = {
+		class = "^(VirtualBoxVM)$",
+		title = "negative:^.*\\[Running\\].*$",
+	},
+	float = true,
+})
+hl.window_rule({
+	match = {
+		class = "^(VirtualBox|VirtualBoxVM)$",
+		title = "^(.* - Settings|VirtualBox - Settings|Preferences)$",
+	},
 	size = { 800, 600 },
 	center = true,
 })

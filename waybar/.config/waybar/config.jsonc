@@ -81,8 +81,15 @@
 
   "hyprland/workspaces": {
     "format": "{name}",
-    "on-click": "activate",
-    "persistent-workspaces": {"1": [], "2": [], "3": [], "4": [], "5": [],},
+    "on-scroll-down": "bash -c 'id=$(hyprctl activeworkspace -j | jq -r .id); [ \"$id\" -lt 5 ] && hyprctl dispatch \"hl.dsp.focus({ workspace = \\\"$((id+1))\\\" })\"'",
+    "on-scroll-up": "bash -c 'id=$(hyprctl activeworkspace -j | jq -r .id); [ \"$id\" -gt 1 ] && hyprctl dispatch \"hl.dsp.focus({ workspace = \\\"$((id-1))\\\" })\"'",
+    "persistent-workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": []
+    },
     "tooltip": false
   },
 

@@ -28,7 +28,7 @@ DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PACKAGES_DIR="$DOTFILES_DIR/pkgs"
 cd "$DOTFILES_DIR"
 
-STOW_HOME=(bashrc brave cava docker fetch git hypr kitty mpv nvim rofi shortcuts starship swaync swayosd tmux vim waybar wlogout)
+STOW_HOME=(bashrc brave cava fetch git hypr kitty mpv nvim rofi shortcuts starship swaync swayosd tmux vim waybar wlogout)
 
 read_list() {
   sed -e 's/[[:space:]]*#.*$//' -e '/^[[:space:]]*$/d' "$1"
@@ -139,5 +139,36 @@ if [ -d "$DOTFILES_DIR/etc" ]; then
   sudo udevadm control --reload
   sudo udevadm trigger
 fi
+
+enable_xdg_user_dirs() {
+  step "setting up xdg-user-dirs..."
+  if ! command -v xdg-user-dirs-update >/dev/null 2>&1; then
+    warn "xdg-user-dirs not installed, installing..."
+    sudo pacman -S --needed --noconfirm xdg-user-dirs
+  fi
+
+  xdg-user-dirs-update
+  ok "xdg-user-dirs updated"
+}
+
+enable_xdg_user_dirs
+
+enable_ly() {
+  info "enabling system services..."
+
+  if systemctl list-unit-files ly@.service >/dev/null 2>&1; then
+    step "enabling ly display manager..."
+    sudo systemctl enable ly@tty2.service
+    ok "ly dm enabled (will start on reboot)"
+  elif systemctl list-unit-files ly.service >/dev/null 2>&1; then
+    step "enabling ly display manager..."
+    sudo systemctl enable ly.service
+    ok "ly dm enabled (will start on reboot)"
+  else
+    warn "ly service not found, skipping..."
+  fi
+}
+
+enable_ly
 
 echo -e "\n${GREEN}[✓] setup complete!${NC}"

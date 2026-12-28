@@ -19,6 +19,7 @@ ethtool
 fastfetch
 file-roller
 flatpak
+fzf
 gimp
 github-cli
 gnome-clocks
@@ -40,15 +41,16 @@ jq
 kate
 kitty
 kolourpaint
+libqalculate
 libreoffice-fresh
 libvirt
 ly
 mtr
+neovim
 net-tools
 network-manager-applet
 nmap
 noto-fonts-cjk
-neovim
 obs-studio
 openssh
 pacman-contrib
@@ -61,6 +63,8 @@ qalculate-gtk
 qt6-wayland
 reflector
 rofi
+rofi-calc
+rofi-emoji
 rsync
 samba
 scrcpy
@@ -90,6 +94,7 @@ wtype
 xdg-desktop-portal
 xdg-desktop-portal-gtk
 xdg-desktop-portal-hyprland
+xdg-user-dirs
 yq
 yt-dlp
 zip

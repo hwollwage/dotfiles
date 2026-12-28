@@ -1,15 +1,16 @@
 anydesk-bin
-archlinux-java-run
+# archlinux-java-run
 bluetui
 brave-bin
-circuitjs-bin
+# circuitjs-bin
 dynamips
+emote
 gns3-gui
 gns3-server
-konsave
+# konsave
 legacy-launcher
-mongodb-compass-bin
-packettracer
+# mongodb-compass-bin
+# packettracer
 pacseek
 postman-bin
 psad

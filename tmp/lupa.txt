@@ -1,3 +1,29 @@
+sudo ffmpeg -y -i ~/.config/hypr/assets/castle.png -pix_fmt rgb24 /boot/grub/themes/minegrub/background.png
+
+iptables: sudo iptables -A INPUT -j LOG --log-level 4 --log-prefix AWAS
+MINEGRUB INITRAMFS ERR: -> /etc/mkinitcpio.d/linux.preset
+mkinitcpio -P
+belajar XARGS
+
+=== DOT ===
+
+sudo mkdir -p /etc/systemd/resolved.conf.d/
+add -> /etc/systemd/resolved.conf.d/dns_over_tls.conf
+[Resolve]
+DNS=1.1.1.1#cloudflare-dns.com 1.0.0.1#cloudflare-dns.com
+FallbackDNS=9.9.9.9#dns.quad9.net
+DNSOverTLS=yes
+
+sudo systemctl enable --now systemd-resolved
+sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+sudo systemctl restart NetworkManager
+resolvectl status
+
+=== DOT ===
+
+
+=== LINUX CHECK ===
+
 lscpu | grep -iE "model name|socket|core|thread"
 sudo dmidecode -t memory -t bios | awk -v RS="" '/Size: [0-9=+/'(--list-types)
 lspci & lsusb
@@ -10,94 +36,66 @@ rfkill list
 speaker-test -c 2 -t wav
 hexdump /dev/input/event0 (evtest)
 
+=== LINUX CHECK ===
 
 
+=== BTRFS ARCH ===
+
+mkfs.btrfs -L ARCH -f /dev/sda3
+mount /dev/sda3 /mnt
+
+btrfs subvolume create /mnt/@
+btrfs subvolume create /mnt/@home
+btrfs subvolume create /mnt/@snapshots
+btrfs subvolume create /mnt/@var_log
+
+umount /mnt
+
+mount -o noatime,compress=zstd,subvol=@ /dev/sda3 /mnt
+mkdir -p /mnt/{home,.snapshots,var/log,boot}
+mount -o noatime,compress=zstd,subvol=@home /dev/sda3 /mnt/home
+mount -o noatime,compress=zstd,subvol=@snapshots /dev/sda3 /mnt/.snapshots
+mount -o nodatacow,subvol=@var_log /dev/sda3 /mnt/var/log
+mount /dev/sda1 /mnt/boot
+
+=== BTRFS ARCH ===
 
 
-# 1. Hentikan semua proses milik oaklynn
+=== CH UNAME ===
+
 pkill -9 -u oaklynn
-
-# 2. Ubah nama user, pindahkan home directory, dan ubah nama group
 usermod -l oaklynn -d /home/oaklynn -m oaklynn
 groupmod -n oaklynn oaklynn
-
-# 3. Pastikan kepemilikan folder home sesuai
 chown -R oaklynn:oaklynn /home/oaklynn
-
-# 4. Rename file/folder dan ganti isi teks di dalam /home/oaklynn
 find /home/oaklynn/ -depth -name "*oaklynn*" -execdir bash -c 'mv "$1" "${1//oaklynn/oaklynn}"' _ {} \;
 grep -rlI "oaklynn" /home/oaklynn | xargs -r sed -i 's/oaklynn/oaklynn/g'
-
-# 5. Perbaiki konfigurasi sudoers, ly, dan subuid/subgid
 mv /etc/sudoers.d/00_oaklynn /etc/sudoers.d/00_oaklynn
 sed -i 's/oaklynn/oaklynn/g' /etc/sudoers.d/00_oaklynn
 chmod 440 /etc/sudoers.d/00_oaklynn
 sed -i 's/oaklynn/oaklynn/g' /etc/ly/save.txt
 sed -i 's/oaklynn/oaklynn/g' /etc/subuid /etc/subgid
-
-# 6. Cek sisa-sisa nama lama di /etc (opsional, untuk verifikasi manual)
 grep -rnw '/etc/' -e 'oaklynn'
 
-
-// resize xterm (tmux)
-stty cols 150 rows 40
-install xterm aja -> resize
+=== CH UNAME ===
 
 
->> iptables: sudo iptables -A INPUT -j LOG --log-level 4 --log-prefix AWAS
->> flutter new: fvm flutter create --project-name=(local) (github)
->>
->> rust new: cargo generate --git https://github.com/esp-rs/esp-idf-template cargo (cargo install espup, cargo-generate, ldproxy, espflash)
+=== FILE TF ANDROID ===
 
->> rsync -avz -e 'ssh -p 8022' /home/oaklynn/Downloads/ms3/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Download/ms3/
+rsync -avz -e 'ssh -p 8022' --rsync-path="mkdir -p /data/data/com.termux/files/home/storage/shared/Downloads/memo && rsync" /home/oaklynn/Downloads/memo/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Downloads/memo/
+find ~/Downloads/xas/ -type f -name '*_spotdown.org.mp3' -exec rename '_spotdown.org' '' {} +
 
->> rsync -avz -e 'ssh -p 8022' --rsync-path="mkdir -p /data/data/com.termux/files/home/storage/shared/Downloads/memo && rsync" /home/oaklynn/Downloads/memo/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Downloads/memo/
-
->> find ~/Downloads/xas/ -type f -name '*_spotdown.org.mp3' -exec rename '_spotdown.org' '' {} +
+=== FILE TF ANDROID ===
 
 
-// <NUM>k for jumping nvim
-microphone waybar
-MINEGRUB INITRAMFS ERR: -> /etc/mkinitcpio.d/linux.preset
-mkinitcpio -P
-belajar XARGS & sed
+=== GNS3 FIX === 
 
-
-// ALLOW NAT VIRT
-sudo sysctl -w net.ipv4.ip_forward=1
-
-sudo iptables -I FORWARD -i virbr0 -j ACCEPT
-sudo iptables -I FORWARD -o virbr0 -m state --state RELATED,ESTABLISHED -j ACCEPT
-sudo iptables -t nat -I POSTROUTING -s 192.168.122.0/24 ! -d 192.168.122.0/24 -j MASQUERADE
-
-// gns3 stuck /tmp
-mkdir -p /tmp/gns3_vbox
-chmod 777 /tmp/gns3_vbox
-
-SKIN TYPE -> NORMAL, DRY ,OILY, COMBINATION
-SKIN CONDITION -> ACNE, SCARS , HYPRPIGMENTATION, WRINKLES, REDNESS
-
->> iptables: sudo iptables -A INPUT -j LOG --log-level 4 --log-prefix AWAS
->> flutter new: fvm flutter create --project-name=(local) (github)
->>
->> rust new: cargo generate --git https://github.com/esp-rs/esp-idf-template cargo (cargo install espup, cargo-generate, ldproxy, espflash)
->> rsync -avz -e 'ssh -p 8022' /home/oaklynn/Downloads/ms3/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Download/ms3/
->> rsync -avz -e 'ssh -p 8022' --rsync-path=mkdir -p /data/data/com.termux/files/home/storage/shared/Downloads/memo
-bash: rsync /home/oaklynn/Downloads/memo/ u0_a319@192.168.0.103:/data/data/com.termux/files/home/storage/shared/Downloads/memo/
->> find ~/Downloads/memo/ -type f -name *_spotdown.org.mp3 -exec rename _spotdown.org  {} +
-
-
-MINEGRUB INITRAMFS ERR: -> /etc/mkinitcpio.d/linux.preset
-mkinitcpio -P
-belajar XARGS & sed
-
-
-// ALLOW NAT VIRT
 sudo sysctl -w net.ipv4.ip_forward=1
 sudo iptables -I FORWARD -i virbr0 -j ACCEPT
 sudo iptables -I FORWARD -o virbr0 -m state --state RELATED,ESTABLISHED -j ACCEPT
 sudo iptables -t nat -I POSTROUTING -s 192.168.122.0/24 ! -d 192.168.122.0/24 -j MASQUERADE
 
-// gns3 stuck /tmp
+  // gns3 stuck /tmp
 mkdir -p /tmp/gns3_vbox
 chmod 777 /tmp/gns3_vbox
+
+=== GNS3 FIX === 
